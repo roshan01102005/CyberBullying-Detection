@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Cyberbullying Detection System</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #94a3b8;
+    --border-color: #e2e8f0;
+    --accent-primary: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger-bg: #fef2f2;
+    --danger-text: #dc2626;
+    --danger-border: #fecaca;
+    --success-bg: #f0fdf4;
+    --success-text: #16a34a;
+    --success-border: #bbf7d0;
+    --warning-bg: #fffbeb;
+    --warning-text: #d97706;
+    --warning-border: #fde68a;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #64748b;
+    --border-color: #334155;
+    --accent-primary: #60a5fa;
+    --accent-hover: #3b82f6;
+    --danger-bg: #450a0a;
+    --danger-text: #fca5a5;
+    --danger-border: #7f1d1d;
+    --success-bg: #052e16;
+    --success-text: #86efac;
+    --success-border: #166534;
+    --warning-bg: #451a03;
+    --warning-text: #fcd34d;
+    --warning-border: #78350f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.header {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.brand p {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.theme-toggle {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-tertiary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.input-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.input-section .subtitle {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-bottom: 20px;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+}
+
+#textInput {
+    width: 100%;
+    min-height: 180px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
+    border: 2px solid var(--border-color);
+    font-family: 'Inter', sans-serif;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+#textInput:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+#textInput::placeholder {
+    color: var(--text-tertiary);
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    /* flex: 1; */
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 80px;
+    display: none;
+    align-items: center;
+    gap: 15px;
+    border: 2px solid;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#result.show {
+    display: flex;
+}
+
+.result-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.result-content {
+    flex: 1;
+}
+
+.result-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.result-subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.confidence-bar {
+    margin-top: 15px;
+    background: rgba(0, 0, 0, 0.1);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 8px;
+}
+
+.history-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-item {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background: var(--bg-tertiary);
+    transform: translateX(4px);
+}
+
+.history-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.history-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 10px;
+}
+
+.badge-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.badge-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.highlight {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: var(--danger-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-tertiary);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+.stats-header,
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stats-header h3,
+.section-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    width: 15px;
+    height: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--accent-primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.stat-danger {
+    color: var(--danger-text);
+}
+
+.stat-success {
+    color: var(--success-text);
+}
+
+.severity-chart {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chart-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.severity-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.severity-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px;
+    align-items: center;
+    gap: 12px;
+}
+
+.severity-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.severity-bar-bg {
+    background: var(--bg-tertiary);
+    height: 24px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.severity-bar {
+    height: 100%;
+    transition: width 0.6s ease;
+    border-radius: 6px;
+}
+
+.severity-bar.critical {
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+}
+
+.severity-bar.high {
+    background: linear-gradient(90deg, #ea580c, #f97316);
+}
+
+.severity-bar.medium {
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.severity-bar.low {
+    background: linear-gradient(90deg, #65a30d, #84cc16);
+}
+
+.severity-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+#detailedAnalysis {
+    margin-top: 25px;
+    display: none;
+    animation: slideIn 0.4s ease;
+}
+
+#detailedAnalysis.show {
+    display: block;
+}
+
+.analysis-section {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.analysis-section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detected-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.word-badge {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--danger-border);
+}
+
+.severity-badge-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.severity-critical {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 2px solid #fecaca;
+}
+
+.severity-high {
+    background: #fff7ed;
+    color: #ea580c;
+    border: 2px solid #fed7aa;
+}
+
+.severity-medium {
+    background: #fffbeb;
+    color: #d97706;
+    border: 2px solid #fde68a;
+}
+
+.severity-low {
+    background: #f7fee7;
+    color: #65a30d;
+    border: 2px solid #d9f99d;
+}
+
+.severity-safe {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 2px solid #bbf7d0;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.recommendation-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-primary);
+}
+
+.recommendation-item i {
+    color: var(--accent-primary);
+    margin-top: 2px;
+}
+
+.recommendation-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.export-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--success-border);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 1000;
+    animation: slideInRight 0.4s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 968px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .severity-item {
+        grid-template-columns: 70px 1fr 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo-section">
+        <div class="logo">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="brand">
+            <h1>CyberBullying Detection AI</h1>
+            <p>Advanced Threat Detection System</p>
+        </div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+</div>
+
+<div class="main-container">
+    <div class="card input-section">
+        <h2>Content Analysis</h2>
+        <p class="subtitle">Enter text to analyze for potential cyberbullying content</p>
+        
+        <div class="char-count">
+            <span id="charCount">0</span> / 1000 characters
+        </div>
+        
+        <textarea 
+            id="textInput" 
+            placeholder="Type or paste a social media comment, message, or post here..."
+            maxlength="1000"
+        ></textarea>
+        
+        <div class="button-group">
+            <button class="btn-primary" onclick="analyze()">
+                <i class="fas fa-search"></i>
+                Analyze Content
+            </button>
+            <button class="btn-secondary" onclick="clearInput()">
+                <i class="fas fa-eraser"></i>
+                Clear
+            </button>
+        </div>
+        
+        <div id="result">
+            <i class="result-icon fas"></i>
+            <div class="result-content">
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-subtitle" id="resultSubtitle"></div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="detailedAnalysis">
+            <div class="analysis-section">
+                <h4><i class="fas fa-magnifying-glass"></i> Detected Keywords</h4>
+                <div id="detectedWords" class="detected-words"></div>
+            </div>
+            
+            <div class="analysis-section">
+                <h4><i class="fas fa-shield-halved"></i> Severity Assessment</h4>
+                <div id="severityLevel" class="severity-badge-large"></div>
+            </div>
+            
+            <div class="analysis-section">
+                <h4><i class="fas fa-lightbulb"></i> Recommendations</h4>
+                <div id="recommendations" class="recommendations-list"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div>
+        <div class="card">
+            <div class="stats-header">
+                <h3><i class="fas fa-chart-line"></i> Analytics Dashboard</h3>
+                <button class="btn-icon" onclick="resetStats()" title="Reset Statistics">
+                    <i class="fas fa-rotate-right"></i>
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Scans</div>
+                    <div class="stat-value" id="totalScans">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Threats Found</div>
+                    <div class="stat-value stat-danger" id="threatsFound">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Safety Rate</div>
+                    <div class="stat-value stat-success" id="safetyRate">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg. Confidence</div>
+                    <div class="stat-value" id="avgConfidence">0%</div>
+                </div>
+            </div>
+            
+            <div class="severity-chart">
+                <div class="chart-label">Threat Severity Distribution</div>
+                <div class="severity-bars">
+                    <div class="severity-item">
+                        <span class="severity-name">Critical</span>
+                        <div class="severity-bar-bg">
+                            <div class="severity-bar critical" id="criticalBar" style="width: 0%"></div>
+                        </div>
+                        <span class="severity-count" id="criticalCount">0</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-name">High</span>
+                        <div class="severity-bar-bg">
+                            <div class="severity-bar high" id="highBar" style="width: 0%"></div>
+                        </div>
+                        <span class="severity-count" id="highCount">0</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-name">Medium</span>
+                        <div class="severity-bar-bg">
+                            <div class="severity-bar medium" id="mediumBar" style="width: 0%"></div>
+                        </div>
+                        <span class="severity-count" id="mediumCount">0</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-name">Low</span>
+                        <div class="severity-bar-bg">
+                            <div class="severity-bar low" id="lowBar" style="width: 0%"></div>
+                        </div>
+                        <span class="severity-count" id="lowCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card history-section" style="margin-top: 25px;">
+            <div class="section-header">
+                <h3><i class="fas fa-clock-rotate-left"></i> Recent Analysis</h3>
+                <button class="btn-icon" onclick="exportHistory()" title="Export History">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No analysis history yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Enhanced bullying detection with severity weights
+const bullyingKeywords = {
+    critical: {
+        words: ["kill yourself", "kys", "hang yourself", "go die", "end yourself", "suicide", "murder", "kill", "drop dead"],
+        weight: 5
+    },
+    high: {
+        words: ["hate", "die", "death", "destroy", "burn", "terrorist", "nazi", "slave", "dirty people", 
+                "go back to your country", "illegal immigrant", "fuck you", "motherfucker"],
+        weight: 4
+    },
+    medium: {
+        words: ["stupid", "idiot", "dumb", "loser", "ugly", "worthless", "pathetic", "trash", "garbage", 
+                "useless", "nonsense", "fat", "skinny", "obese", "short", "ugly face", "pig", "monster",
+                "brain dead", "no brain", "low iq", "retard", "mental", "psycho", "crazy",
+                "slut", "whore", "bitch", "bastard", "asshole", "pervert", "creep",
+                "nobody likes you", "you don't belong", "you are nothing", "failure", "disappointment",
+                "shame on you", "worthless life"],
+        weight: 3
+    },
+    low: {
+        words: ["noob", "clown", "fake", "lame", "cringe", "fool", "moron", "jerk", "scammer", "fraud", 
+                "toxic", "delete your account", "irrelevant", "attention seeker", "cancel you", 
+                "no one cares"],
+        weight: 2
+    }
+};
+
+// Flatten all words for detection
+const allBullyingWords = [
+    ...bullyingKeywords.critical.words,
+    ...bullyingKeywords.high.words,
+    ...bullyingKeywords.medium.words,
+    ...bullyingKeywords.low.words
+];
+
+// Statistics
+let stats = {
+    totalScans: 0,
+    threatsFound: 0,
+    safeScans: 0,
+    severityCounts: { critical: 0, high: 0, medium: 0, low: 0 },
+    totalConfidence: 0,
+    history: []
+};
+
+// Load stats from localStorage
+function loadStats() {
+    const savedStats = localStorage.getItem('cyberguard_stats');
+    if (savedStats) {
+        stats = JSON.parse(savedStats);
+        updateAllStats();
+        renderHistory();
+    }
+}
+
+// Save stats to localStorage
+function saveStats() {
+    localStorage.setItem('cyberguard_stats', JSON.stringify(stats));
+}
+
+// Theme toggle
+function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    const themeText = document.getElementById('themeText');
+    const icon = document.querySelector('.theme-toggle i');
+    
+    if (newTheme === 'dark') {
+        themeText.textContent = 'Light Mode';
+        icon.className = 'fas fa-sun';
+    } else {
+        themeText.textContent = 'Dark Mode';
+        icon.className = 'fas fa-moon';
+    }
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeText').textContent = 'Light Mode';
+    document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+}
+
+// Character counter
+document.getElementById('textInput').addEventListener('input', function() {
+    document.getElementById('charCount').textContent = this.value.length;
+});
+
+// Enhanced detection algorithm
+function detectBullying(text) {
+    text = text.toLowerCase();
+    
+    let detectedWords = [];
+    let totalScore = 0;
+    let maxSeverity = 'safe';
+    let severityLevel = 0;
+    
+    // Check each category
+    for (const [severity, data] of Object.entries(bullyingKeywords)) {
+        for (const word of data.words) {
+            const regex = new RegExp(`\\b${word}\\b`, 'gi');
+            const matches = text.match(regex);
+            
+            if (matches) {
+                detectedWords.push({
+                    word: word,
+                    severity: severity,
+                    count: matches.length
+                });
+                totalScore += data.weight * matches.length;
+                
+                if (data.weight > severityLevel) {
+                    severityLevel = data.weight;
+                    maxSeverity = severity;
+                }
+            }
+        }
+    }
+    
+    const isBullying = totalScore > 0;
+    const confidence = Math.min(100, Math.max(0, (totalScore * 15) + 20));
+    
+    return {
+        isBullying: isBullying,
+        confidence: confidence,
+        severity: maxSeverity,
+        severityScore: severityLevel,
+        detectedWords: detectedWords,
+        totalMatches: detectedWords.reduce((sum, w) => sum + w.count, 0)
+    };
+}
+
+function analyze() {
+    const textInput = document.getElementById("textInput");
+    const originalText = textInput.value.trim();
+    
+    if (!originalText) {
+        showNotification("Please enter some text to analyze", "warning");
+        return;
+    }
+    
+    const analysis = detectBullying(originalText);
+    
+    // Update statistics
+    stats.totalScans++;
+    stats.totalConfidence += analysis.confidence;
+    
+    if (analysis.isBullying) {
+        stats.threatsFound++;
+        stats.severityCounts[analysis.severity]++;
+    } else {
+        stats.safeScans++;
+    }
+    
+    updateAllStats();
+    displayResult(analysis, originalText);
+    displayDetailedAnalysis(analysis);
+    addToHistory(originalText, analysis);
+    saveStats();
+}
+
+function displayResult(analysis, text) {
+    const result = document.getElementById("result");
+    const icon = result.querySelector(".result-icon");
+    const title = document.getElementById("resultTitle");
+    const subtitle = document.getElementById("resultSubtitle");
+    const confidenceFill = document.getElementById("confidenceFill");
+    
+    result.classList.add("show");
+    
+    if (analysis.isBullying) {
+        result.style.background = "var(--danger-bg)";
+        result.style.borderColor = "var(--danger-border)";
+        result.style.color = "var(--danger-text)";
+        icon.className = "result-icon fas fa-triangle-exclamation";
+        title.textContent = "⚠️ Cyberbullying Detected";
+        subtitle.textContent = `Found ${analysis.totalMatches} harmful pattern(s) • ${Math.round(analysis.confidence)}% confidence • ${analysis.severity.toUpperCase()} severity`;
+        confidenceFill.style.background = "var(--danger-text)";
+    } else {
+        result.style.background = "var(--success-bg)";
+        result.style.borderColor = "var(--success-border)";
+        result.style.color = "var(--success-text)";
+        icon.className = "result-icon fas fa-circle-check";
+        title.textContent = "✓ Content Appears Safe";
+        subtitle.textContent = `No harmful patterns detected • ${Math.round(analysis.confidence)}% confidence`;
+        confidenceFill.style.background = "var(--success-text)";
+    }
+    
+    confidenceFill.style.width = analysis.confidence + "%";
+}
+
+function displayDetailedAnalysis(analysis) {
+    const detailedPanel = document.getElementById("detailedAnalysis");
+    const detectedWordsDiv = document.getElementById("detectedWords");
+    const severityDiv = document.getElementById("severityLevel");
+    const recommendationsDiv = document.getElementById("recommendations");
+    
+    detailedPanel.classList.add("show");
+    
+    // Display detected words
+    if (analysis.detectedWords.length > 0) {
+        detectedWordsDiv.innerHTML = analysis.detectedWords.map(w => 
+            `<span class="word-badge">${w.word} (${w.count}x - ${w.severity})</span>`
+        ).join('');
+    } else {
+        detectedWordsDiv.innerHTML = '<span style="color: var(--text-tertiary); font-size: 13px;">No harmful keywords detected</span>';
+    }
+    
+    // Display severity
+    const severityConfig = {
+        critical: { icon: 'fa-skull-crossbones', class: 'severity-critical', text: 'CRITICAL THREAT' },
+        high: { icon: 'fa-circle-exclamation', class: 'severity-high', text: 'HIGH RISK' },
+        medium: { icon: 'fa-triangle-exclamation', class: 'severity-medium', text: 'MEDIUM RISK' },
+        low: { icon: 'fa-info-circle', class: 'severity-low', text: 'LOW RISK' },
+        safe: { icon: 'fa-shield-check', class: 'severity-safe', text: 'SAFE CONTENT' }
+    };
+    
+    const config = severityConfig[analysis.severity];
+    severityDiv.className = `severity-badge-large ${config.class}`;
+    severityDiv.innerHTML = `<i class="fas ${config.icon}"></i> ${config.text}`;
+    
+    // Display recommendations
+    const recommendations = getRecommendations(analysis);
+    recommendationsDiv.innerHTML = recommendations.map(rec => 
+        `<div class="recommendation-item">
+            <i class="fas fa-circle-check"></i>
+            <div class="recommendation-text">${rec}</div>
+        </div>`
+    ).join('');
+}
+
+function getRecommendations(analysis) {
+    if (!analysis.isBullying) {
+        return [
+            "This content appears safe to post",
+            "No immediate moderation action required",
+            "Continue monitoring for context changes"
+        ];
+    }
+    
+    const recs = [];
+    
+    if (analysis.severity === 'critical') {
+        recs.push("🚨 Immediate intervention required - contains severe threats");
+        recs.push("Report this content to platform moderators immediately");
+        recs.push("Consider mental health resources for users involved");
+        recs.push("Document evidence for potential law enforcement");
+    } else if (analysis.severity === 'high') {
+        recs.push("⚠️ High-risk content detected - requires moderation review");
+        recs.push("Flag this content for human review");
+        recs.push("Consider temporary user restriction");
+    } else if (analysis.severity === 'medium') {
+        recs.push("Review content in full context before action");
+        recs.push("Issue warning to content creator");
+        recs.push("Monitor user for repeat violations");
+    } else {
+        recs.push("Minor concerning language detected");
+        recs.push("Educational intervention may be appropriate");
+        recs.push("Monitor for escalation patterns");
+    }
+    
+    return recs;
+}
+
+function updateAllStats() {
+    document.getElementById("totalScans").textContent = stats.totalScans;
+    document.getElementById("threatsFound").textContent = stats.threatsFound;
+    
+    const safetyRate = stats.totalScans > 0 
+        ? Math.round((stats.safeScans / stats.totalScans) * 100) 
+        : 0;
+    document.getElementById("safetyRate").textContent = safetyRate + "%";
+    
+    const avgConfidence = stats.totalScans > 0 
+        ? Math.round(stats.totalConfidence / stats.totalScans) 
+        : 0;
+    document.getElementById("avgConfidence").textContent = avgConfidence + "%";
+    
+    updateSeverityChart();
+}
+
+function updateSeverityChart() {
+    const total = stats.threatsFound || 1;
+    
+    const severities = ['critical', 'high', 'medium', 'low'];
+    severities.forEach(severity => {
+        const count = stats.severityCounts[severity];
+        const percentage = (count / total) * 100;
+        
+        document.getElementById(`${severity}Bar`).style.width = percentage + '%';
+        document.getElementById(`${severity}Count`).textContent = count;
+    });
+}
+
+function addToHistory(text, analysis) {
+    const timestamp = new Date().toLocaleString('en-US', { 
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit', 
+        minute: '2-digit' 
+    });
+    
+    stats.history.unshift({
+        text: text,
+        isBullying: analysis.isBullying,
+        severity: analysis.severity,
+        timestamp: timestamp,
+        confidence: Math.round(analysis.confidence),
+        matchCount: analysis.totalMatches
+    });
+    
+    if (stats.history.length > 20) {
+        stats.history.pop();
+    }
+    
+    renderHistory();
+}
+
+function renderHistory() {
+    const historyList = document.getElementById("historyList");
+    
+    if (stats.history.length === 0) {
+        historyList.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>No analysis history yet</p>
+            </div>
+        `;
+        return;
+    }
+    
+    historyList.innerHTML = stats.history.map(item => {
+        const badgeClass = item.isBullying ? 'badge-danger' : 'badge-success';
+        const badgeText = item.isBullying 
+            ? `⚠️ ${item.severity.toUpperCase()} (${item.matchCount})` 
+            : '✓ SAFE';
+        
+        return `
+            <div class="history-item">
+                <div class="history-text">${item.text}</div>
+                <div class="history-meta">
+                    <span>${item.timestamp}</span>
+                    <span class="history-badge ${badgeClass}">
+                        ${badgeText} • ${item.confidence}%
+                    </span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function resetStats() {
+    if (confirm('Are you sure you want to reset all statistics? This action cannot be undone.')) {
+        stats = {
+            totalScans: 0,
+            threatsFound: 0,
+            safeScans: 0,
+            severityCounts: { critical: 0, high: 0, medium: 0, low: 0 },
+            totalConfidence: 0,
+            history: []
+        };
+        
+        saveStats();
+        updateAllStats();
+        renderHistory();
+        
+        document.getElementById("result").classList.remove("show");
+        document.getElementById("detailedAnalysis").classList.remove("show");
+        
+        showNotification("Statistics reset successfully", "success");
+    }
+}
+
+function exportHistory() {
+    if (stats.history.length === 0) {
+        showNotification("No history to export", "warning");
+        return;
+    }
+    
+    const csvContent = [
+        ['Timestamp', 'Text', 'Result', 'Severity', 'Confidence', 'Matches'],
+        ...stats.history.map(item => [
+            item.timestamp,
+            `"${item.text.replace(/"/g, '""')}"`,
+            item.isBullying ? 'Threat' : 'Safe',
+            item.severity,
+            item.confidence + '%',
+            item.matchCount
+        ])
+    ].map(row => row.join(','));
+    
+    const csvData = csvContent.join('\n');
+    const blob = new Blob([csvData], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cyberguard-analysis-${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    showNotification("Analysis history exported successfully", "success");
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = 'export-notification';
+    
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+    notification.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideInRight 0.4s ease reverse';
+        setTimeout(() => notification.remove(), 400);
+    }, 3000);
+}
+
+function clearInput() {
+    document.getElementById("textInput").value = "";
+    document.getElementById("charCount").textContent = "0";
+    document.getElementById("result").classList.remove("show");
+    document.getElementById("detailedAnalysis").classList.remove("show");
+}
+
+// Initialize on load
+loadStats();
+</script>
+
+</body>
+</html>
